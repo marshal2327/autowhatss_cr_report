@@ -4,7 +4,6 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.edge.service import Service
-import pyautogui, pygetwindow as gw
 from selenium.common.exceptions import WebDriverException
 import threading
 import time
@@ -13,9 +12,9 @@ import os
 # CREDENTIALS
 # file_path = "D:\\AXPATTACH\\CHLORO\\"
 group_name = "Test-hr"
-edge_driver = "C:\\edgedriver_win6-new\\msedgedriver.exe"
+edge_driver = "D:\\New Projects\\Whatsapp-msg2-new\\inc\\msedgedriver.exe"
 thumb_file = "Thumbs.db"
-source_path  = "D:\\New Projects\\Whatsapp-msg2-new\\reports\\"
+source_path  = "D:\\New Projects\\Whatsapp-msg2-new\\source"
 # source_path = "D:\\Whatsapp-msg2-new\\reports"
 edge_userdata = "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\Edge\\User Data\\crreports"
 wp_url = "https://web.whatsapp.com/"
@@ -76,14 +75,14 @@ def send_report2_wp(driver, file, group_name):
         # driver.minimize_window()
 
         # CLICK NEW CHAT ICON
-        new_chat = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "span[data-icon='new-chat-outline']")))
-        new_chat.click()
-        print('New Chat Clicked')
-        time.sleep(0.5)
+        # new_chat = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "span[data-icon='new-chat-outline']")))
+        # new_chat.click()
+        # print('New Chat Clicked')
+        # time.sleep(0.5)
 
 
         # GET SEARCH BOX 
-        search_box = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "div[aria-placeholder='Search name or number']")))
+        search_box = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "input[aria-label='Search or start a new chat']")))
         search_box.click()
 
         # CLEAT EXISTING
