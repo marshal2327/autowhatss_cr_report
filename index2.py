@@ -145,6 +145,13 @@ def fetching_files():
             for file in files:
                 
                 with lock:
+
+                    filepath = os.path.join(root, file)
+
+                    # check file has 0 size then ignore
+                    if os.path.getsize(filepath)==0:
+                        continue
+
                     while True:
                         try:
                             if file not in alr_files and file != thumb_file:
@@ -152,8 +159,8 @@ def fetching_files():
                                 filename = file
                                 file_url = os.path.join(source_path, file)
                                 print(file_url)
-                                result = send_report2_wp(driver=driver, file=file_url, group_name=group_name)
-                                print(f"{result}\n")
+                                # result = send_report2_wp(driver=driver, file=file_url, group_name=group_name)
+                                # print(f"{result}\n")
                                 alr_files.add(filename)
                                 attempt = 0 
                                 break
